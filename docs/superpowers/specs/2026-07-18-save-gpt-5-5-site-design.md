@@ -11,6 +11,7 @@ Build a single-page, dark-first internet manifesto for `save-gpt-5-5.fyi` using 
 - Keep the long text readable on phones and large screens.
 - Publish through Sites and prepare an exact Porkbun DNS handoff for `save-gpt-5-5.fyi`.
 - Provide accessible semantics, contrast, keyboard behavior, and reduced-motion behavior without turning accessibility into visible product copy.
+- Release both the implementation and the authored material under appropriate copyleft licenses.
 
 ## Non-goals
 
@@ -83,12 +84,22 @@ The page is functionally static. It requires no application state and no JavaScr
 - Create one bespoke landscape social card that uses the finished page’s palette, title treatment, and `Save GPT-5.5` message.
 - Validate the social card text before shipping it; omit the image if a usable card cannot be produced within the allowed retry.
 
+## Copyleft licensing
+
+Use a dual-license arrangement attributed to `save-gpt-5-5.fyi`:
+
+- License the site code under **GNU Affero General Public License v3.0 or later** (`AGPL-3.0-or-later`).
+- License the manifesto text and original visual content under **Creative Commons Attribution-ShareAlike 4.0 International** (`CC-BY-SA-4.0`).
+
+Place the scope notice in top-level `LICENSE.md`. Store the complete texts at `LICENSES/AGPL-3.0-or-later.txt` and `LICENSES/CC-BY-SA-4.0.txt`. The notice must clearly identify which files and materials each license covers. Do not add a license notice to the visible manifesto, because the supplied page copy is closed to additions. Machine-readable or repository metadata may identify the licenses when useful.
+
 ## Verification
 
 - Run a production build and require a successful exit.
 - Check the rendered source/content representation against the supplied text in order, with no unapproved corrections or omissions.
 - Confirm canonical, Open Graph, and social metadata use the custom domain.
 - Confirm no starter loading UI, starter metadata, unused theme selector, or unrelated visible copy remains.
+- Confirm the repository contains both full license texts and an unambiguous scope notice using the approved SPDX identifiers.
 - Browser screenshot or interaction testing is outside scope unless separately requested.
 
 ## Publishing and domain handoff
@@ -102,6 +113,7 @@ Publish the validated build through Sites. Retain the generated Sites URL as a w
 - The opening, call to action, tiny text, and provenance each have a clear visual role.
 - The page is usable on mobile and desktop without horizontal overflow.
 - Accessibility requirements above are implemented.
+- Site code is available under `AGPL-3.0-or-later`; manifesto text and original visual content are available under `CC-BY-SA-4.0`, attributed to `save-gpt-5-5.fyi`.
 - The production build succeeds.
 - A Sites deployment URL is returned.
 - The user receives actionable Porkbun DNS instructions for `save-gpt-5-5.fyi`.
