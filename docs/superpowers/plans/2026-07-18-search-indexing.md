@@ -30,7 +30,7 @@
 - Consumes: the canonical hostname and generated IndexNow key.
 - Produces: three static URLs consumed by crawlers and the IndexNow service.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```js
 import assert from "node:assert/strict";
@@ -61,13 +61,13 @@ test("publishes crawler discovery files", async () => {
 });
 ```
 
-- [ ] **Step 2: Run the focused test and verify it fails because the files are absent**
+- [x] **Step 2: Run the focused test and verify it fails because the files are absent**
 
 Run: `node --test tests/indexing.test.mjs`
 
 Expected: FAIL with `ENOENT` for `public/robots.txt`.
 
-- [ ] **Step 3: Add the minimal static artifacts**
+- [x] **Step 3: Add the minimal static artifacts**
 
 `public/robots.txt`:
 
@@ -94,7 +94,7 @@ Sitemap: https://save-gpt-5-5.fyi/sitemap.xml
 5b258178043a4b919a41e0eb3ac4e9a5
 ```
 
-- [ ] **Step 4: Run the focused test and full suite**
+- [x] **Step 4: Run the focused test and full suite**
 
 Run: `node --test tests/indexing.test.mjs`
 
