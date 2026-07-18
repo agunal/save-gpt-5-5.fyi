@@ -40,3 +40,8 @@ npm run lint
 ```
 
 The production build is emitted under `dist/` for Sites packaging.
+
+## License
+
+The original code, manifesto, and visual assets are available under the dual
+copyleft terms described in [LICENSE.md](LICENSE.md).
