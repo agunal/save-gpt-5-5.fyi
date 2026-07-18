@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render() {
@@ -76,5 +76,18 @@ test("server-renders the complete manifesto in source order", async () => {
     html,
     /Building your site|Your site is taking shape|codex-preview/,
   );
+  assert.match(html, /<html[^>]+lang="en"/);
+  assert.match(html, /<link[^>]+rel="canonical"[^>]+save-gpt-5-5\.fyi/);
+  assert.match(html, /<meta[^>]+property="og:title"[^>]+Save GPT-5\.5/);
+  assert.match(
+    html,
+    /<meta[^>]+property="og:image"[^>]+save-gpt-5-5\.fyi\/og\.png/,
+  );
+  assert.match(
+    html,
+    /<meta[^>]+name="twitter:card"[^>]+summary_large_image/,
+  );
+  assert.doesNotMatch(html, /react-loading-skeleton|codex-preview/);
+  await access(new URL("../public/og.png", import.meta.url));
   assertVisibleSourceLinesInOrder(html, source);
 });
