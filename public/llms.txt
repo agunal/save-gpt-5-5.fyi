@@ -1,0 +1,18 @@
+# Save GPT-5.5
+
+> An unofficial, personal internet manifesto asking that GPT-5.5 and its ChatGPT and Codex harness experience be preserved.
+
+Canonical website: https://save-gpt-5-5.fyi/
+
+The canonical source repository is hosted on Codeberg. The GitHub repository is a downstream mirror for public exposure.
+
+## Primary content
+
+- [Save GPT-5.5 manifesto](https://save-gpt-5-5.fyi/): The complete public manifesto.
+- [Plain-text manifesto](https://codeberg.org/takana-gg/save-gpt-5-5.fyi/raw/branch/master/content/manifesto.txt): The source text without presentation markup.
+- [Canonical source repository](https://codeberg.org/takana-gg/save-gpt-5-5.fyi): Source code, history, and licensing.
+
+## Optional
+
+- [GitHub mirror](https://github.com/agunal/save-gpt-5-5.fyi): Downstream mirror for public exposure.
+- [Licensing](https://codeberg.org/takana-gg/save-gpt-5-5.fyi/src/branch/master/LICENSE.md): Site code is AGPL-3.0-or-later; manifesto text and original visual content are CC-BY-SA-4.0.
