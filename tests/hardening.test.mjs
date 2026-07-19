@@ -50,12 +50,26 @@ test("adds the production security header contract", async () => {
   assert.match(contentSecurityPolicy, /form-action 'none'/);
 });
 
-test("keeps the social preview as a compact 1200 by 630 PNG", async () => {
-  const socialCard = await readFile("public/og.png");
+test("serves crawler-friendly, cacheable HTML with explicit image metadata", async () => {
+  const response = await render();
+  const html = await response.text();
 
-  assert.equal(socialCard.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
-  assert.equal(socialCard.readUInt32BE(16), 1200);
-  assert.equal(socialCard.readUInt32BE(20), 630);
+  assert.equal(response.headers.get("cache-control"), "public, max-age=300");
+  assert.equal(Number(response.headers.get("content-length")), Buffer.byteLength(html));
+  assert.match(html, /<html[^>]+prefix="og: https:\/\/ogp\.me\/ns#"/);
+  assert.match(
+    html,
+    /property="og:image" content="https:\/\/save-gpt-5-5\.fyi\/og\.jpg\?v=2"/,
+  );
+  assert.match(html, /property="og:image:secure_url"/);
+  assert.match(html, /property="og:image:type" content="image\/jpeg"/);
+});
+
+test("keeps the social preview as a compact baseline JPEG", async () => {
+  const socialCard = await readFile("public/og.jpg");
+
+  assert.equal(socialCard.subarray(0, 2).toString("hex"), "ffd8");
+  assert.equal(socialCard.subarray(-2).toString("hex"), "ffd9");
   assert.ok(
     socialCard.length < 500_000,
     `social preview must be smaller than 500 KB; got ${socialCard.length} bytes`,

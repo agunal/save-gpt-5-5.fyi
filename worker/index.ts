@@ -50,13 +50,24 @@ const securityHeaders = {
   "X-Frame-Options": "DENY",
 } as const;
 
-function withSecurityHeaders(response: Response): Response {
+async function withSecurityHeaders(response: Response): Promise<Response> {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(securityHeaders)) {
     headers.set(name, value);
   }
 
-  return new Response(response.body, {
+  let body: BodyInit | null = response.body;
+  if (headers.get("content-type")?.startsWith("text/html")) {
+    headers.set("Cache-Control", "public, max-age=300");
+    if (response.body) {
+      const bufferedBody = await response.arrayBuffer();
+      headers.delete("Transfer-Encoding");
+      headers.set("Content-Length", String(bufferedBody.byteLength));
+      body = bufferedBody;
+    }
+  }
+
+  return new Response(body, {
     headers,
     status: response.status,
     statusText: response.statusText,
@@ -93,11 +104,11 @@ const worker = {
         },
         allowedWidths,
       );
-      return withSecurityHeaders(response);
+      return await withSecurityHeaders(response);
     }
 
     const response = await handler.fetch(request, env, ctx);
-    return withSecurityHeaders(response);
+    return await withSecurityHeaders(response);
   },
 };
 

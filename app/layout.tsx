@@ -15,14 +15,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
+    locale: "en_US",
     siteName: "Save GPT-5.5",
     title,
     description,
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg?v=2",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Save GPT-5.5",
       },
     ],
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.png"],
+    images: [{ url: "/og.jpg?v=2", alt: "Save GPT-5.5" }],
   },
 };
 
@@ -44,7 +46,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" prefix="og: https://ogp.me/ns#">
+      <head>
+        <meta
+          property="og:image:secure_url"
+          content="https://save-gpt-5-5.fyi/og.jpg?v=2"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

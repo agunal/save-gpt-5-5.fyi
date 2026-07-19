@@ -81,13 +81,13 @@ test("server-renders the complete manifesto in source order", async () => {
   assert.match(html, /<meta[^>]+property="og:title"[^>]+Save GPT-5\.5/);
   assert.match(
     html,
-    /<meta[^>]+property="og:image"[^>]+save-gpt-5-5\.fyi\/og\.png/,
+    /<meta[^>]+property="og:image"[^>]+save-gpt-5-5\.fyi\/og\.jpg/,
   );
   assert.match(
     html,
     /<meta[^>]+name="twitter:card"[^>]+summary_large_image/,
   );
   assert.doesNotMatch(html, /react-loading-skeleton|codex-preview/);
-  await access(new URL("../public/og.png", import.meta.url));
+  await access(new URL("../public/og.jpg", import.meta.url));
   assertVisibleSourceLinesInOrder(html, source);
 });
