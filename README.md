@@ -3,6 +3,8 @@
 Source for the one-page internet manifesto at `save-gpt-5-5.fyi`, built with
 OpenAI Sites on vinext.
 
+**the canonical repo for this project lives on codeberg. This GitHub mirror is downstream of codeberg for public exposure.**
+
 ## Requirements
 
 - Node.js `>=22.13.0`
